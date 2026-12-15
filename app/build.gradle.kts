@@ -87,6 +87,28 @@ dependencies {
 }
 
 /**
+ * Coil's Compose module is multiplatform and pulls JetBrains' Compose artifacts, which on
+ * Android only point to AndroidX Compose. The app uses AndroidX Compose directly, and the
+ * ROM build (Soong) has only AndroidX, so leave them out.
+ */
+configurations.configureEach {
+    listOf(
+        "org.jetbrains.compose.animation",
+        "org.jetbrains.compose.annotation-internal",
+        "org.jetbrains.compose.collection-internal",
+        "org.jetbrains.compose.components",
+        "org.jetbrains.compose.foundation",
+        "org.jetbrains.compose.material",
+        "org.jetbrains.compose.material3",
+        "org.jetbrains.compose.runtime",
+        "org.jetbrains.compose.ui",
+        "org.jetbrains.androidx.core",
+        "org.jetbrains.androidx.lifecycle",
+        "org.jetbrains.androidx.savedstate",
+    ).forEach { exclude(group = it) }
+}
+
+/**
  * ROM build: ./gradlew generateBp downloads the libraries AOSP doesn't have into app/libs
  * and fills the generated sections of app/Android.bp and app/libs/Android.bp.
  */
