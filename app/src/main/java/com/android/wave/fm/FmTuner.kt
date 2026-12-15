@@ -118,9 +118,24 @@ class FmTuner(private val context: Context) {
                 .onFailure { Log.e(TAG, "enable failed", it) }
                 .getOrDefault(false)
             Log.d(TAG, "enable(${band.name}) returned $started")
-            val enabled = started && withTimeoutOrNull(RADIO_TIMEOUT_MS) { event.await() } != null
+            var enabled = started && withTimeoutOrNull(RADIO_TIMEOUT_MS) { event.await() } != null
             pendingEnable = null
-            if (started && !enabled) Log.e(TAG, "no enable event in $RADIO_TIMEOUT_MS ms")
+            if (!enabled) {
+                // The chip may already be on (an earlier start whose event came late), or
+                // still starting: the library's state tells
+                enabled = withTimeoutOrNull(RADIO_TIMEOUT_MS) {
+                    while (true) {
+                        when (runCatching { receiver.getFMState() }.getOrNull()) {
+                            FmReceiver.FMState_Rx_Turned_On -> return@withTimeoutOrNull true
+                            FmReceiver.subPwrLevel_FMRx_Starting -> delay(100)
+                            else -> return@withTimeoutOrNull false
+                        }
+                    }
+                    @Suppress("UNREACHABLE_CODE")
+                    false
+                } == true
+                if (enabled) Log.w(TAG, "the receiver was already on, going on")
+            }
             Log.d(TAG, "power on: $enabled, state ${runCatching { receiver.getFMState() }.getOrNull()}")
             if (!enabled) {
                 _state.update { it.copy(power = Power.OFF) }
@@ -153,7 +168,10 @@ class FmTuner(private val context: Context) {
     /** Power the chip off */
     suspend fun disable() = withContext(dispatcher) {
         val receiver = receiver ?: return@withContext
-        if (_state.value.power == Power.OFF) return@withContext
+        val chipState = runCatching { receiver.getFMState() }.getOrNull()
+        if (_state.value.power == Power.OFF && chipState == FmReceiver.FMState_Turned_Off) {
+            return@withContext
+        }
         if (_state.value.seeking) {
             runCatching { receiver.cancelSearch() }
             delay(200)
@@ -308,7 +326,7 @@ class FmTuner(private val context: Context) {
         const val TAG = "WaveTuner"
         const val JNI_LIBRARY = "qcomfm_jni"
         const val DEVICE_PATH = "/dev/radio0"
-        const val RADIO_TIMEOUT_MS = 3_000L
+        const val RADIO_TIMEOUT_MS = 5_000L
         const val FW_TIMEOUT_MS = 300L
         const val SEEK_TIMEOUT_MS = 15_000L
 
