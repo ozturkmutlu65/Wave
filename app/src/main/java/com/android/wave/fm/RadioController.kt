@@ -307,10 +307,7 @@ class RadioController(
             return false
         }
 
-        if (!audio.hasWiredHeadset() && !knownInternalAntenna) {
-            _state.update { it.copy(power = FmTuner.Power.OFF, problem = Problem.NO_ANTENNA) }
-            return false
-        }
+        Log.d(TAG, "outputs: ${audio.describeOutputs()}")
 
         if (!requestFocus()) {
             _state.update { it.copy(power = FmTuner.Power.OFF) }
@@ -331,6 +328,10 @@ class RadioController(
             return false
         }
         knownInternalAntenna = tuner.hasInternalAntenna
+        // Without the headset wire there's little to hear, but let the user try
+        if (!audio.hasWiredHeadset() && !tuner.hasInternalAntenna) {
+            _state.update { it.copy(problem = Problem.NO_ANTENNA) }
+        }
         if (output == Output.BLUETOOTH && !audio.start(output, tuner)) {
             audio.start(chooseOutput(Output.HEADPHONES), tuner)
         }
@@ -502,12 +503,7 @@ class RadioController(
         scope.launch {
             commands.withLock {
                 if (!tuner.isOn) return@withLock
-                // The headset wire is the antenna
-                if (!audio.hasWiredHeadset() && !tuner.hasInternalAntenna) {
-                    stop()
-                    _state.update { it.copy(problem = Problem.NO_ANTENNA) }
-                    return@withLock
-                }
+                Log.d(TAG, "outputs changed: ${audio.describeOutputs()}")
                 val wanted = settings.current.output
                 val current = audio.output
                 val target = when {

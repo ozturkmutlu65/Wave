@@ -5,3 +5,5 @@ allow vendor_fm_hal priv_app binder { call transfer }
 allow priv_app vendor_fm_hal fd use
 allow priv_app vendor_hal_fm_server binder { call transfer }
 allow vendor_hal_fm_server priv_app binder { call transfer }
+# The HAL is an AIDL service here (vendor.qti.hardware.fm.IFmHci/default), unlabeled
+allow priv_app default_android_service service_manager find

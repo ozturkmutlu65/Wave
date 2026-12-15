@@ -56,6 +56,9 @@ class FmAudio(context: Context) {
 
     private fun outputs() = audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
 
+    /** Output device types, for the log */
+    fun describeOutputs() = outputs().joinToString { "${it.type}:${it.productName}" }
+
     /**
      * Start sound on [target], switching from the current output. Returns false when
      * [target] isn't connected.
@@ -272,6 +275,7 @@ class FmAudio(context: Context) {
         private val WIRED_TYPES = setOf(
             AudioDeviceInfo.TYPE_WIRED_HEADSET,
             AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+            AudioDeviceInfo.TYPE_LINE_ANALOG,
         )
 
         private val BLUETOOTH_TYPES = setOf(
