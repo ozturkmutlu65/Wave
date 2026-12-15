@@ -81,6 +81,17 @@ Wave sistem uygulamasıdır. `pm install` ile güncellenirse FM kütüphanesini 
 - **Recovery ile:** APK'yı `/system_ext/priv-app/Wave/Wave.apk` üzerine kopyala (izin `644`) ve yeniden başlat.
 - **ROM ile:** APK'yı `rom/Wave.apk` olarak koy ve ROM'u yeniden derle.
 
+### KernelSU ile (ROM derlemeden)
+
+`ksu/` klasöründeki modül Wave'i `/system_ext/priv-app/Wave` içine bindirir, izin dosyasını ekler ve FM HAL için SELinux kurallarını yükler.
+
+```sh
+pkg install zip
+cd ~/Wave && ./gradlew assembleRelease && ./ksu/build.sh
+```
+
+`Wave-KernelSU.zip` dosyasını KernelSU yöneticisinden kur ve telefonu yeniden başlat. Güncellemek için aynı adımları tekrarla.
+
 ## Sorun giderme
 
 ```sh

@@ -1,0 +1,7 @@
+# Wave runs as priv_app; let it be a client of the FM HAL like FM2 (vendor_fm_app)
+allow priv_app vendor_hal_fm_hwservice hwservice_manager find
+allow priv_app vendor_fm_hal binder { call transfer }
+allow vendor_fm_hal priv_app binder { call transfer }
+allow priv_app vendor_fm_hal fd use
+allow priv_app vendor_hal_fm_server binder { call transfer }
+allow vendor_hal_fm_server priv_app binder { call transfer }

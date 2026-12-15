@@ -1,0 +1,6 @@
+id=wave_fm
+name=Wave FM
+version=1.0
+versionCode=1
+author=Mutlu
+description=Wave FM radyo: sistem uygulaması olarak kurulum, izinler ve SELinux kuralları
