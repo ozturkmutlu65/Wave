@@ -1,0 +1,19 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Release signing
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.pem
+rom/*.apk

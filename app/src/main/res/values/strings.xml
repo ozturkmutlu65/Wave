@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Wave</string>
+
+    <!-- Radio screen -->
+    <string name="recordings">Kayıtlar</string>
+    <string name="settings">Ayarlar</string>
+    <string name="tab_favorites">Favoriler (%d)</string>
+    <string name="tab_stations">İstasyonlar (%d)</string>
+    <string name="empty_favorites">Henüz favori yok. Dinlediğin istasyonu yıldızla ekle.</string>
+    <string name="empty_stations">Henüz istasyon yok. Bandı taramak için “Tara”ya dokun.</string>
+    <string name="scan">Tara</string>
+    <string name="scan_hint">Bütün bandı tarar, bulduğu istasyonları listeler</string>
+    <string name="scanning">Taranıyor… %d istasyon bulundu</string>
+    <string name="seek_down">Önceki istasyonu ara</string>
+    <string name="seek_up">Sonraki istasyonu ara</string>
+    <string name="step_down">Frekansı azalt</string>
+    <string name="step_up">Frekansı artır</string>
+    <string name="stereo">STEREO</string>
+    <string name="mono">MONO</string>
+    <string name="muted">SESSİZ</string>
+    <string name="output_headphones">Kulaklık</string>
+    <string name="output_speaker">Hoparlör</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="recording_time">Kaydı durdur · %s</string>
+    <string name="more">Diğer</string>
+    <string name="rename">Adlandır</string>
+    <string name="rename_title">%s MHz istasyonunun adı</string>
+    <string name="rename_hint">Boş bırakırsan istasyonun yayınladığı ad kullanılır</string>
+    <string name="remove">Sil</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
+    <string name="ok">Tamam</string>
+    <string name="back">Geri</string>
+    <string name="share">Paylaş</string>
+
+    <!-- States -->
+    <string name="state_starting">Açılıyor…</string>
+    <string name="state_seeking">İstasyon aranıyor…</string>
+    <string name="state_recording">Kaydediliyor</string>
+    <string name="state_on_air">Yayında</string>
+    <string name="state_no_name">İsimsiz istasyon</string>
+    <string name="tile_off">Kapalı</string>
+
+    <!-- Problems -->
+    <string name="problem_unavailable_title">FM alıcısına erişilemiyor</string>
+    <string name="problem_unavailable">Bu cihazda Qualcomm FM desteği yok ya da Wave ROM’a eklenmemiş. Wave, ROM’un platform anahtarıyla imzalanmalı ve sistem uygulaması olarak kurulmalı.</string>
+    <string name="problem_antenna_title">Anten yok</string>
+    <string name="problem_antenna">FM için kablolu kulaklık takın; kulaklık kablosu anten görevi görür. Sesi yine de hoparlörden ya da Bluetooth’tan dinleyebilirsin.</string>
+    <string name="problem_start_title">FM açılamadı</string>
+    <string name="problem_start">Alıcı yanıt vermedi. Bluetooth’u kapatıp açmayı ya da biraz sonra tekrar denemeyi dene.</string>
+
+    <!-- Messages -->
+    <string name="message_permission_needed">Bluetooth ve kayıt için ses kaydı izni gerekiyor</string>
+    <string name="message_output_unavailable">Bu çıkış şu an bağlı değil</string>
+    <string name="message_bluetooth_failed">Ses Bluetooth’a aktarılamadı, kulaklığa geçildi</string>
+    <string name="message_record_failed">Kayıt yapılamadı</string>
+    <string name="message_recorded">Kayıt, Kayıtlar klasörüne kaydedildi</string>
+    <string name="message_scan_done">Tarama bitti</string>
+    <string name="message_scan_none">İstasyon bulunamadı. Kulaklığın takılı olduğundan emin ol.</string>
+
+    <!-- Notification, widget, tile -->
+    <string name="notification_channel">Radyo</string>
+    <string name="action_previous">Önceki</string>
+    <string name="action_next">Sonraki</string>
+    <string name="action_power_on">Aç</string>
+    <string name="action_power_off">Kapat</string>
+    <string name="action_favorite">Favori</string>
+    <string name="action_record">Kaydet</string>
+    <string name="action_stop_recording">Kaydı durdur</string>
+    <string name="widget_description">Çalan istasyon ve radyo kontrolleri</string>
+
+    <!-- Recordings -->
+    <string name="recordings_empty">Henüz kayıt yok. Dinlerken kayıt düğmesine dokun.</string>
+    <string name="delete_recording">Kayıt silinsin mi?</string>
+
+    <!-- Settings -->
+    <string name="settings_radio">Radyo</string>
+    <string name="settings_band">Bölge (bant)</string>
+    <string name="band_europe">Avrupa ve Türkiye · 87,5–108 MHz</string>
+    <string name="band_us">Amerika · 87,5–108 MHz, 200 kHz adım</string>
+    <string name="band_japan">Japonya · 76–108 MHz</string>
+    <string name="settings_stereo">Stereo</string>
+    <string name="settings_stereo_summary">Kapalıyken zayıf yayınlar mono ve daha az cızırtılı çalar</string>
+    <string name="settings_af">Alternatif frekans (AF)</string>
+    <string name="settings_af_summary">Sinyal zayıflayınca istasyonun başka frekansına geç</string>
+    <string name="settings_logos">İstasyon logoları</string>
+    <string name="settings_logos_summary">Logoları istasyon adına göre internetten bul</string>
+    <string name="settings_clear_stations">Taranan istasyonları temizle</string>
+    <string name="settings_clear_stations_summary">Favoriler kalır, taramada bulunanlar silinir</string>
+    <string name="settings_look">Görünüm</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="settings_dynamic_color">Dinamik renkler</string>
+    <string name="settings_dynamic_color_summary">Renkleri duvar kağıdından al</string>
+    <string name="settings_pure_black">Saf siyah</string>
+    <string name="settings_pure_black_summary">Koyu temada arka plan tamamen siyah</string>
+    <string name="settings_version">Sürüm %s</string>
+</resources>
