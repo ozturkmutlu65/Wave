@@ -127,3 +127,20 @@ generateBp {
         }
     }
 }
+
+// generateBp has no quirk for the Compose BOM and maps JetBrains Compose to modules AOSP
+// doesn't have: drop those from the generated Android.bp files
+val generatedBpFiles = listOf(file("Android.bp"), file("libs/Android.bp"))
+tasks.named("generateBp") {
+    doLast {
+        val dropped = setOf(
+            "\"androidx.compose_compose-bom\",",
+            "\"org.jetbrains.compose.foundation_foundation\",",
+        )
+        generatedBpFiles.filter { it.exists() }.forEach { bp ->
+            bp.writeText(
+                bp.readLines().filterNot { it.trim() in dropped }.joinToString("\n", postfix = "\n")
+            )
+        }
+    }
+}

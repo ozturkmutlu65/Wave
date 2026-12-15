@@ -145,7 +145,6 @@ android_library_import {
     static_libs: [
         "Wave_com.google.accompanist_accompanist-drawablepainter",
         "Wave_io.coil-kt.coil3_coil-core",
-        "org.jetbrains.compose.foundation_foundation",
         "kotlin-stdlib",
     ],
 }
