@@ -38,48 +38,35 @@ FM için kablolu kulaklık takılı olmalıdır, çünkü kulaklık kablosu ante
 
 ## Kurulum
 
-Wave'in FM donanımına erişmesi için bir kez ROM'a eklenmesi gerekir:
+Wave'in FM donanımına erişmesi için sistem uygulaması olması gerekir; bunun iki yolu var: ROM'a eklemek ya da KernelSU modülü.
 
 - Wave `/system_ext/priv-app/Wave` içinde durmalıdır.
 - İzin dosyası ROM'da olmalıdır.
 - Uygulama `vendor_fm_app` SELinux alanına alınmalıdır.
 
-### 1. APK'yı Termux'ta derle
+### ROM'da kaynaktan derleme
 
-İmza için Rhythm'in anahtarı kullanılabilir. Wave platform anahtarı istemez.
+Wave, ROM derlemesinde `packages/apps/Wave/app/Android.bp` ile kaynaktan derlenir; hazır APK gerekmez. AndroidX, Compose ve Kotlin kütüphaneleri AOSP'den gelir. AOSP'de olmayanlar (OkHttp, Coil) `app/libs` içinde durur.
+
+Bağımlılıklar değişince `app/libs` ve `Android.bp` dosyaları Termux'ta yenilenir:
 
 ```sh
-git clone https://github.com/ozturkmutlu65/Wave ~/Wave
-cp ~/Ritim-Music/keystore.properties ~/Ritim-Music/muzik.jks ~/Wave/
+cd ~/Wave && ./gradlew generateBp
+git add app/libs app/Android.bp && git commit -m "generateBp" && git push
+```
+
+Cihaz ağacı Wave'i `PRODUCT_PACKAGES` içine alır ve `seapp_contexts` ile `vendor_fm_app` SELinux alanına koyar:
+
+```
+user=_app isPrivApp=true name=com.android.wave domain=vendor_fm_app type=app_data_file levelFrom=all
+```
+
+### Termux'ta APK
+
+```sh
+cp ~/Ritim-Music/keystore.properties ~/Ritim-Music/muzik.jks ~/Ritim-Music/local.properties ~/Wave/
 cd ~/Wave && ./gradlew assembleRelease
 ```
-
-APK şu konumda oluşur: `app/build/outputs/apk/release/app-release.apk`
-
-### 2. ROM'a ekle (sunucuda)
-
-```sh
-cd ~/mist
-git clone https://github.com/ozturkmutlu65/Wave packages/apps/Wave
-# Termux'ta derlenen APK'yı buraya kopyala:
-#   packages/apps/Wave/rom/Wave.apk
-cd device/xiaomi/sapphire && git fetch origin wave-fm && git merge origin/wave-fm && cd ~/mist
-```
-
-`wave-fm` dalı cihaz ağacına iki şey ekler:
-
-- **`sepolicy/private/seapp_contexts`:**
-  `user=_app isPrivApp=true name=com.android.wave domain=vendor_fm_app type=app_data_file levelFrom=all`
-- **`device.mk`:** `PRODUCT_PACKAGES += Wave`
-
-Sonra ROM'u her zamanki gibi derle ve kur.
-
-### 3. Güncellemeler
-
-Wave sistem uygulamasıdır. `pm install` ile güncellenirse FM kütüphanesini yükleyemez, çünkü Android güncellenmiş sistem uygulamalarını `/system_ext/lib64` kitaplıklarından ayırır. Bu yüzden yeni APK aşağıdaki iki yoldan biriyle kurulmalıdır:
-
-- **Recovery ile:** APK'yı `/system_ext/priv-app/Wave/Wave.apk` üzerine kopyala (izin `644`) ve yeniden başlat.
-- **ROM ile:** APK'yı `rom/Wave.apk` olarak koy ve ROM'u yeniden derle.
 
 ### KernelSU ile (ROM derlemeden)
 

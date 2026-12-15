@@ -1,0 +1,56 @@
+//
+// Wave, built from source in the ROM (packages/apps/Wave).
+// The marked sections are filled by ./gradlew generateBp; the rest is kept.
+//
+
+android_app {
+    name: "Wave",
+
+    srcs: ["src/main/java/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    manifest: "src/main/AndroidManifest.xml",
+
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    aaptflags: [
+        // DO NOT EDIT THIS SECTION MANUALLY
+        "--version-name",
+        "1.0",
+        "--version-code",
+        "1",
+    ],
+
+    // The FM receiver API and its JNI, like FM2
+    libs: ["qcom.fmradio"],
+    uses_libs: ["qcom.fmradio"],
+    jni_libs: ["libqcomfm_jni"],
+
+    required: [
+        "privapp-permissions-com.android.wave.xml",
+        "qcom.fmradio",
+        "qcom.fmradio.xml",
+    ],
+
+    kotlin_plugins: [
+        "kotlin-serialize-compiler-plugin",
+    ],
+
+    static_libs: [
+        // DO NOT EDIT THIS SECTION MANUALLY
+    ],
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard-rules.pro"],
+        shrink_resources: true,
+    },
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.android.wave.xml",
+    src: "privapp-permissions-com.android.wave.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

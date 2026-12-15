@@ -16,5 +16,4 @@ keystore.properties
 *.p12
 *.pk8
 *.pem
-rom/*.apk
 Wave-KernelSU.zip

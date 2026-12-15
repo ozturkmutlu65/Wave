@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.lineageos.generatebp)
 }
 
 /**
@@ -68,6 +69,7 @@ dependencies {
     compileOnly(project(":fmradio-stub"))
 
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.foundation)
@@ -82,4 +84,24 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
+}
+
+/**
+ * ROM build: ./gradlew generateBp downloads the libraries AOSP doesn't have into app/libs
+ * and fills the generated sections of app/Android.bp and app/libs/Android.bp.
+ */
+generateBp {
+    targetSdk = android.defaultConfig.targetSdk!!
+    minSdk = android.defaultConfig.minSdk!!
+    versionCode = android.defaultConfig.versionCode!!
+    versionName = android.defaultConfig.versionName!!
+    availableInAOSP = { module ->
+        when {
+            module.group.startsWith("androidx") -> true
+            module.group.startsWith("org.jetbrains") -> true
+            module.group == "com.google.errorprone" -> true
+            module.group == "com.google.guava" -> true
+            else -> false
+        }
+    }
 }
