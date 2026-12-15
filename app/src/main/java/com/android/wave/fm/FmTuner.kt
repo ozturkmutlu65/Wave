@@ -1,11 +1,13 @@
 package com.android.wave.fm
 
 import android.content.Context
+import android.os.Handler
+import android.os.HandlerThread
 import android.util.Log
 import com.android.wave.data.Band
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.android.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +17,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import qcom.fmradio.FmReceiver
 import qcom.fmradio.FmRxEvCallbacksAdaptor
-import java.util.concurrent.Executors
 
 /**
  * The FM receiver chip, through the device's qcom.fmradio library. Every command runs on one
@@ -43,9 +44,12 @@ class FmTuner(private val context: Context) {
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
 
-    /** Commands run here, one at a time */
-    val dispatcher: CoroutineDispatcher =
-        Executors.newSingleThreadExecutor { Thread(it, "FmTuner") }.asCoroutineDispatcher()
+    /**
+     * Commands run here, one at a time. The thread has a Looper: the library makes
+     * Handlers (PhoneStateListener) when the receiver is created and enabled.
+     */
+    private val thread = HandlerThread("FmTuner").apply { start() }
+    val dispatcher: CoroutineDispatcher = Handler(thread.looper).asCoroutineDispatcher()
 
     private var receiver: FmReceiver? = null
     private var internalAntenna = false

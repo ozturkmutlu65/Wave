@@ -44,7 +44,7 @@
 
     <!-- Problems -->
     <string name="problem_unavailable_title">FM alıcısına erişilemiyor</string>
-    <string name="problem_unavailable">Bu cihazda Qualcomm FM desteği yok ya da Wave ROM’a eklenmemiş. Wave, ROM’un platform anahtarıyla imzalanmalı ve sistem uygulaması olarak kurulmalı.</string>
+    <string name="problem_unavailable">FM alıcısı başlatılamadı. Wave’in sistem uygulaması olarak kurulduğundan emin ol (KernelSU modülü ya da ROM). Ayrıntı için: logcat -s WaveTuner</string>
     <string name="problem_antenna_title">Anten yok</string>
     <string name="problem_antenna">FM için kablolu kulaklık takın; kulaklık kablosu anten görevi görür. Sesi yine de hoparlörden ya da Bluetooth’tan dinleyebilirsin.</string>
     <string name="problem_start_title">FM açılamadı</string>
