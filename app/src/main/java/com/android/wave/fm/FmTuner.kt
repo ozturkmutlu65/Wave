@@ -87,6 +87,7 @@ class FmTuner(private val context: Context) {
                 libraryLoaded = true
             }
             receiver = FmReceiver(DEVICE_PATH, Callbacks())
+            Log.d(TAG, "receiver created")
         } catch (e: Throwable) {
             Log.e(TAG, "FM is not available", e)
             throw UnavailableException(e.message ?: e.javaClass.simpleName, e)
@@ -98,6 +99,7 @@ class FmTuner(private val context: Context) {
         val receiver = receiver ?: return@withContext
         val event = CompletableDeferred<Unit>().also { pendingSlimbus = it }
         runCatching { receiver.EnableSlimbus(if (enabled) 1 else 0) }
+            .onFailure { Log.w(TAG, "EnableSlimbus", it) }
         withTimeoutOrNull(FW_TIMEOUT_MS) { event.await() }
         pendingSlimbus = null
     }
@@ -115,8 +117,11 @@ class FmTuner(private val context: Context) {
             val started = runCatching { receiver.enable(band.toConfig(), context) }
                 .onFailure { Log.e(TAG, "enable failed", it) }
                 .getOrDefault(false)
+            Log.d(TAG, "enable(${band.name}) returned $started")
             val enabled = started && withTimeoutOrNull(RADIO_TIMEOUT_MS) { event.await() } != null
             pendingEnable = null
+            if (started && !enabled) Log.e(TAG, "no enable event in $RADIO_TIMEOUT_MS ms")
+            Log.d(TAG, "power on: $enabled, state ${runCatching { receiver.getFMState() }.getOrNull()}")
             if (!enabled) {
                 _state.update { it.copy(power = Power.OFF) }
                 return@withContext false
@@ -239,6 +244,7 @@ class FmTuner(private val context: Context) {
      */
     private inner class Callbacks : FmRxEvCallbacksAdaptor() {
         override fun FmRxEvEnableReceiver() {
+            Log.d(TAG, "event: enabled")
             pendingEnable?.complete(Unit)
         }
 
