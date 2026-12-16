@@ -1,0 +1,11 @@
+# Wave runs as a privileged app (priv_app_36 on this ROM). The FM HAL is the HIDL service
+# vendor.qti.hardware.fm::IFmHci inside the Bluetooth HAL (hal_bluetooth_default).
+allow priv_app_36 vendor_hal_fm_hwservice hwservice_manager find
+allow priv_app_36 hal_bluetooth_default binder { call transfer }
+allow hal_bluetooth_default priv_app_36 binder { call transfer }
+allow priv_app_36 hal_bluetooth_default fd use
+allow hal_bluetooth_default priv_app_36 fd use
+allow priv_app_36 hwservicemanager binder { call transfer }
+allow priv_app_36 hwbinder_device chr_file { read write open ioctl map getattr }
+# FM HAL lookups also try AIDL first
+allow priv_app_36 default_android_service service_manager find

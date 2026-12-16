@@ -48,6 +48,13 @@ Wave, ROM'un bir parçası olarak gelir. FM donanımına erişebilmesi için:
 
 Wave, ROM derlemesinde `packages/apps/Wave/app/Android.bp` ile kaynaktan derlenir; hazır APK gerekmez. AndroidX, Compose ve Kotlin kütüphaneleri AOSP'den gelir. AOSP'de olmayanlar (OkHttp, Coil) `app/libs` içinde durur.
 
+Bağımlılıklar değişince `app/libs` ve `Android.bp` dosyaları yenilenir:
+
+```sh
+cd ~/Wave && ./gradlew generateBp
+git add app/libs app/Android.bp && git commit -m "generateBp" && git push
+```
+
 Cihaz ağacı Wave'i `PRODUCT_PACKAGES` içine alır ve `seapp_contexts` ile `vendor_fm_app` SELinux alanına koyar:
 
 ```
