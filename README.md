@@ -38,7 +38,7 @@ FM için kablolu kulaklık takılı olmalıdır, çünkü kulaklık kablosu ante
 
 ## Kurulum
 
-Wave, ROM'un bir parçası olarak gelir. FM donanımına erişebilmesi için:
+Wave'in FM donanımına erişmesi için sistem uygulaması olması gerekir; bunun iki yolu var: ROM'a eklemek ya da KernelSU modülü.
 
 - Wave `/system_ext/priv-app/Wave` içinde durmalıdır.
 - İzin dosyası ROM'da olmalıdır.
@@ -48,7 +48,7 @@ Wave, ROM'un bir parçası olarak gelir. FM donanımına erişebilmesi için:
 
 Wave, ROM derlemesinde `packages/apps/Wave/app/Android.bp` ile kaynaktan derlenir; hazır APK gerekmez. AndroidX, Compose ve Kotlin kütüphaneleri AOSP'den gelir. AOSP'de olmayanlar (OkHttp, Coil) `app/libs` içinde durur.
 
-Bağımlılıklar değişince `app/libs` ve `Android.bp` dosyaları yenilenir:
+Bağımlılıklar değişince `app/libs` ve `Android.bp` dosyaları Termux'ta yenilenir:
 
 ```sh
 cd ~/Wave && ./gradlew generateBp
@@ -60,6 +60,24 @@ Cihaz ağacı Wave'i `PRODUCT_PACKAGES` içine alır ve `seapp_contexts` ile `ve
 ```
 user=_app isPrivApp=true name=com.android.wave domain=vendor_fm_app type=app_data_file levelFrom=all
 ```
+
+### Termux'ta APK
+
+```sh
+cp ~/Ritim-Music/keystore.properties ~/Ritim-Music/muzik.jks ~/Ritim-Music/local.properties ~/Wave/
+cd ~/Wave && ./gradlew assembleRelease
+```
+
+### KernelSU ile (ROM derlemeden)
+
+`ksu/` klasöründeki modül Wave'i `/system_ext/priv-app/Wave` içine bindirir, izin dosyasını ekler ve FM HAL için SELinux kurallarını yükler.
+
+```sh
+pkg install zip
+cd ~/Wave && ./gradlew assembleRelease && ./ksu/build.sh
+```
+
+`Wave-KernelSU.zip` dosyasını KernelSU yöneticisinden kur ve telefonu yeniden başlat. Güncellemek için aynı adımları tekrarla.
 
 ## Sorun giderme
 
