@@ -4,7 +4,7 @@
 -keep class com.android.wave.fm.FmTuner$Callbacks { *; }
 
 # kotlinx.serialization
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, InnerClasses, EnclosingMethod, Signature
 -dontnote kotlinx.serialization.**
 -keepclassmembers @kotlinx.serialization.Serializable class com.android.wave.** {
     *** Companion;
