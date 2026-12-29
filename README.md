@@ -4,6 +4,7 @@ Qualcomm cihazlar için sıfırdan yazılmış FM radyo uygulaması. Jetpack Com
 
 - **Paket:** `com.android.wave`
 - **En düşük Android sürümü:** 11 (API 30)
+- **Diller:** Telefonun dilini izler: Türkçe, İngilizce ve 17 dil daha (çevirisi olmayan dilde İngilizce)
 - **Test edilen cihaz:** Redmi Note 13 4G (sapphire, Helium FM)
 
 ## Özellikler
